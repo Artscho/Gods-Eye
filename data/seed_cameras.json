@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Contoh Titik Lalu Lintas Pontianak",
+    "city": "Pontianak",
+    "country": "Indonesia",
+    "latitude": -0.0263,
+    "longitude": 109.3425,
+    "category": "traffic",
+    "stream_type": "placeholder",
+    "stream_url": "",
+    "official_source": "Portal resmi ATCS / Dishub setempat",
+    "notes": "Titik contoh. Edit atau tambahkan URL stream publik yang sah."
+  },
+  {
+    "name": "Contoh Titik Lalu Lintas Jakarta Pusat",
+    "city": "Jakarta",
+    "country": "Indonesia",
+    "latitude": -6.1944,
+    "longitude": 106.8229,
+    "category": "traffic",
+    "stream_type": "placeholder",
+    "stream_url": "",
+    "official_source": "Portal resmi lalu lintas kota",
+    "notes": "Titik contoh. Ganti dengan embed atau URL .m3u8 resmi."
+  },
+  {
+    "name": "Contoh Titik Lalu Lintas Surabaya",
+    "city": "Surabaya",
+    "country": "Indonesia",
+    "latitude": -7.2575,
+    "longitude": 112.7521,
+    "category": "traffic",
+    "stream_type": "placeholder",
+    "stream_url": "",
+    "official_source": "Portal resmi ATCS / Dishub setempat",
+    "notes": "Titik contoh untuk uji filter kota dan clustering peta."
+  },
+  {
+    "name": "Contoh Kamera Cuaca & Wisata Tokyo",
+    "city": "Tokyo",
+    "country": "Jepang",
+    "latitude": 35.6595,
+    "longitude": 139.7005,
+    "category": "tourism",
+    "stream_type": "placeholder",
+    "stream_url": "",
+    "official_source": "YouTube Live publik resmi",
+    "notes": "Titik contoh. Ubah stream_type menjadi 'youtube' untuk tautan resmi."
+  },
+  {
+    "name": "Contoh Pantauan Cuaca London",
+    "city": "London",
+    "country": "Inggris",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "category": "weather",
+    "stream_type": "placeholder",
+    "stream_url": "",
+    "official_source": "Portal publik resmi cuaca/wisata",
+    "notes": "Titik contoh untuk uji tampilan lintas negara."
+  }
+]
