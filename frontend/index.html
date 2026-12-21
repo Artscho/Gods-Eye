@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>God's Eye — Public Camera Aggregator</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+  />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>God's Eye</h1>
+        <p class="subtitle">Public Camera Aggregator</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Cari kota, negara, atau lokasi..."
+        aria-label="Cari kamera"
+      />
+      <select id="categoryFilter" aria-label="Filter kategori">
+        <option value="all">Semua Kategori</option>
+        <option value="traffic">Lalu Lintas</option>
+        <option value="weather">Cuaca</option>
+        <option value="port">Pelabuhan</option>
+        <option value="tourism">Wisata</option>
+        <option value="other">Lainnya</option>
+      </select>
+      <select id="statusFilter" aria-label="Filter status">
+        <option value="all">Semua Status</option>
+        <option value="online">Online</option>
+        <option value="offline">Offline</option>
+        <option value="unknown">Belum Dicek</option>
+        <option value="placeholder">Placeholder</option>
+      </select>
+      <button id="favToggleBtn" class="btn" type="button">Favorit</button>
+      <button id="gridToggleBtn" class="btn" type="button">Grid (0/4)</button>
+      <button id="healthBtn" class="btn" type="button">Cek Status</button>
+      <button id="addBtn" class="btn btn-primary" type="button">+ Tambah</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="map" aria-label="Peta kamera publik"></section>
+
+    <aside id="detailPanel" class="panel hidden" aria-label="Detail kamera">
+      <div class="panel-header">
+        <h2 id="detailTitle">Detail Kamera</h2>
+        <button id="closeDetailBtn" class="btn-icon" type="button" aria-label="Tutup panel">×</button>
+      </div>
+      <div id="detailMeta" class="detail-meta"></div>
+      <div id="singlePlayer" class="player-box"></div>
+      <div class="detail-actions">
+        <button id="playBtn" class="btn btn-primary" type="button">Putar Siaran</button>
+        <button id="pinGridBtn" class="btn" type="button">+ Grid</button>
+        <button id="favBtn" class="btn" type="button">☆ Favorit</button>
+        <button id="deleteBtn" class="btn btn-danger" type="button">Hapus</button>
+      </div>
+    </aside>
+
+    <section id="gridDrawer" class="grid-drawer hidden" aria-label="Grid pantauan 2x2">
+      <div class="panel-header">
+        <h2>Grid Aktif (Maks. 4 Stream)</h2>
+        <button id="clearGridBtn" class="btn" type="button">Kosongkan</button>
+      </div>
+      <div id="gridSlots" class="grid-slots"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="statsText">Memuat data kamera...</span>
+    <span id="noticeText">Hanya menampilkan kamera yang memang disiarkan untuk publik.</span>
+  </footer>
+
+  <dialog id="addDialog" class="modal">
+    <form id="addForm" method="dialog">
+      <div class="panel-header">
+        <h2>Tambah Kamera Publik</h2>
+        <button id="closeModalBtn" class="btn-icon" type="button" aria-label="Tutup modal">×</button>
+      </div>
+      <p class="modal-note">
+        Hanya tambahkan tautan resmi dan publik (ATCS/Dishub, kanal cuaca, YouTube Live resmi, dll).
+      </p>
+      <label>Nama Lokasi
+        <input name="name" required maxlength="120" placeholder="Mis. Simpang Utama Kota" />
+      </label>
+      <div class="form-row">
+        <label>Kota
+          <input name="city" required maxlength="80" placeholder="Pontianak" />
+        </label>
+        <label>Negara
+          <input name="country" required maxlength="80" value="Indonesia" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Latitude
+          <input name="latitude" type="number" step="any" min="-90" max="90" required placeholder="-0.0263" />
+        </label>
+        <label>Longitude
+          <input name="longitude" type="number" step="any" min="-180" max="180" required placeholder="109.3425" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Kategori
+          <select name="category">
+            <option value="traffic">Lalu Lintas</option>
+            <option value="weather">Cuaca</option>
+            <option value="port">Pelabuhan</option>
+            <option value="tourism">Wisata</option>
+            <option value="other">Lainnya</option>
+          </select>
+        </label>
+        <label>Tipe Stream
+          <select name="stream_type">
+            <option value="hls">HLS (.m3u8)</option>
+            <option value="youtube">YouTube Live</option>
+            <option value="iframe">Iframe Resmi</option>
+            <option value="snapshot">Snapshot Gambar</option>
+            <option value="placeholder">Placeholder</option>
+          </select>
+        </label>
+      </div>
+      <label>URL Stream / Embed
+        <input name="stream_url" type="url" maxlength="500" placeholder="https://..." />
+      </label>
+      <label>Sumber Resmi
+        <input name="official_source" maxlength="200" placeholder="Mis. Portal Dishub / BMKG" />
+      </label>
+      <label>Catatan
+        <textarea name="notes" rows="2" maxlength="400"></textarea>
+      </label>
+      <p id="formError" class="error-text hidden"></p>
+      <div class="detail-actions">
+        <button id="cancelModalBtn" class="btn" type="button">Batal</button>
+        <button class="btn btn-primary" type="submit">Simpan Kamera</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
